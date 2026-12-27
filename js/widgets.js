@@ -60,10 +60,10 @@ function orbit(el) {
     const v = Math.sqrt(398600.4 / a), T = 2 * Math.PI * Math.sqrt(a ** 3 / 398600.4) / 60;
     const spin = 226.6 * Math.sin(az * rad);
     const kind = Math.abs(inc - sso) < .6 ? 'Sun-synchronous' : Math.abs(inc - 90) < 2 ? 'Polar' : inc > 90 ? 'Retrograde' : 'High inclination';
-    const land = az > 38 ? 'This heading crosses Norway, so it is not usable.' : az < -62 ? 'This heading passes close to Faroe and Iceland, so it needs a dog-leg.' : az > 18 ? 'This heading runs along the Norwegian coast and needs agreement with Norway.' : 'This heading stays over the Norwegian Sea.';
+    const land = az > 38 ? 'This heading crosses Norway, so it is not usable.' : az < -62 ? 'This heading passes close to Faroe and Iceland, so it needs a dog-leg.' : Math.abs(az) > 30 ? 'This heading is outside the range SaxaVord offers today and would need new agreements.' : 'This heading is inside the range SaxaVord offers today, over open sea.';
     const r = 62, ax = az * rad;
-    return `<div class="compass"><svg viewBox="-80 -80 160 160" role="img" aria-label="Launch heading"><circle r="70" class="ring"/><path class="arc" d="M0 0L${70 * Math.sin(-62 * rad)} ${-70 * Math.cos(-62 * rad)}A70 70 0 0 1 ${70 * Math.sin(18 * rad)} ${-70 * Math.cos(18 * rad)}Z"/><line x2="${r * Math.sin(ax)}" y2="${-r * Math.cos(ax)}" class="hand"/><circle r="4" class="hub"/><text y="-56" text-anchor="middle">N</text></svg><div>${stats([[inc.toFixed(1) + '°', 'inclination'], [kind, 'orbit type'], [(spin >= 0 ? '+' : '−') + f0(Math.abs(spin)) + ' m/s', 'from the Earth\'s spin'], [v.toFixed(2) + ' km/s', `orbital speed, ${f0(T)} min a lap`]])}</div></div>
-    <p class="note">${land} At ${h} km, a Sun-synchronous orbit needs ${sso.toFixed(1)}°. Headings are for a simple direct ascent; the shaded fan is indicative.</p>`;
+    return `<div class="compass"><svg viewBox="-80 -80 160 160" role="img" aria-label="Launch heading"><circle r="70" class="ring"/><path class="arc" d="M0 0L${70 * Math.sin(-30 * rad)} ${-70 * Math.cos(-30 * rad)}A70 70 0 0 1 ${70 * Math.sin(30 * rad)} ${-70 * Math.cos(30 * rad)}Z"/><line x2="${r * Math.sin(ax)}" y2="${-r * Math.cos(ax)}" class="hand"/><circle r="4" class="hub"/><text y="-56" text-anchor="middle">N</text></svg><div>${stats([[inc.toFixed(1) + '°', 'inclination'], [kind, 'orbit type'], [(spin >= 0 ? '+' : '−') + f0(Math.abs(spin)) + ' m/s', 'from the Earth\'s spin'], [v.toFixed(2) + ' km/s', `orbital speed, ${f0(T)} min a lap`]])}</div></div>
+    <p class="note">${land} At ${h} km, a Sun-synchronous orbit needs ${sso.toFixed(1)}°. Headings are for a simple direct ascent; the shaded fan is the 330° to 030° range that SaxaVord offers.</p>`;
   });
 }
 function growth(el) {

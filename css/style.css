@@ -86,4 +86,4 @@ body.touring #dock,body.touring #tools{visibility:hidden}body.touring{--dh:0px}b
 .pin.ghost i{background:var(--bg);color:var(--ink);box-shadow:none;border:2px dashed var(--k);line-height:22px;outline:0!important}.pin.ghost span::after{content:' (not built)';color:var(--mute)}
 .sym.off.sel{display:block;opacity:.65}
 @media(min-width:821px) and (max-width:1180px){#hud{top:122px}}
-.compass .stats dd{font-size:17px}
+.compass .stats dd{font-size:15.5px}

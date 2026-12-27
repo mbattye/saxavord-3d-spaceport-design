@@ -19,7 +19,7 @@ export async function createPlan(svg, onPick) {
   <path class="road2" d="${P.roads.filter(r => !r[0]).map(r => d(r[1], false)).join('')}"/><path class="road1" d="${P.roads.filter(r => r[0]).map(r => d(r[1], false)).join('')}"/>
   <path class="bld" d="${B.map(([x, z, l, w, a]) => { const c = Math.cos(a), s = Math.sin(a), h = l / 2, v = w / 2; return 'M' + [[-h, -v], [h, -v], [h, v], [-h, v]].map(([i, j]) => `${(x + i * c - j * s).toFixed(0)} ${(z + i * s + j * c).toFixed(0)}`).join('L') + 'Z'; }).join('')}"/>
   <path class="coastline" d="${coast}"/>
-  <g class="over"><path class="fan" d="${wedge(2600, -2400, -40, 18, 9000)}"/><line class="sso" x1="2600" y1="-2400" x2="${2600 + Math.sin(-.2705) * 9000}" y2="${-2400 - Math.cos(.2705) * 9000}"/></g>
+  <g class="over"><path class="fan" d="${wedge(2600, -2400, -30, 30, 9000)}"/><line class="sso" x1="2600" y1="-2400" x2="${2600 + Math.sin(-.2705) * 9000}" y2="${-2400 - Math.cos(.2705) * 9000}"/></g>
   <g class="hz">${FACILITIES.filter(f => f.cap).map(f => `<circle data-f="${f.id}" cx="${f.x}" cy="${f.z}" r="${hz[f.size]}"/>`).join('')}</g>
   <g class="feed"><path data-f="prop" d="M9200 4300L4300 -200"/><path data-f="prop" d="M4300 -200L3400 -2600"/><path data-f="farA" d="M4300 -200L9500 -4200"/><path data-f="farB" d="M9500 -4200L11300 -2700"/><path data-f="wind2" d="M11200 11600L9200 4300"/></g>
   <g class="wind">${[['wind1', 33, 8, 1050], ['wind2', 67, 10, 1150]].map(([id, n, c, s]) => { const f = FACILITIES.find(q => q.id === id); return `<g data-f="${id}">${Array.from({ length: n }, (_, i) => `<circle r="85" cx="${f.x + (i % c - c / 2) * s + (Math.floor(i / c) % 2) * s / 2}" cy="${f.z + (Math.floor(i / c) - n / c / 2) * s}"/>`).join('')}</g>`; }).join('')}</g>

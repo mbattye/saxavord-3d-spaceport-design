@@ -1,17 +1,18 @@
 // Field reports. [[key]] cites js/sources.js. {{widget}} mounts a calculator from js/widgets.js.
 export const REPORTS = [
 { id: 'overview', g: 'Start here', n: 'The case in five minutes', s: 'What this is, what it assumes and what it would take.', b: `
-<p class="lead">SaxaVord already has the UK's only vertical spaceport licence.[[caalic]] It has never launched a rocket. This plan asks what could stand here by 2050 if Britain decided to be serious about space.</p>
+<p class="lead">SaxaVord is the UK's only licensed vertical spaceport.[[sax60]] It has never launched a rocket. This plan asks what could stand here by 2050 if Britain decided to be serious about space.</p>
 <h3>Where things stand</h3>
 <ul>
 <li>The licence allows up to 30 launches a year.[[caalic]] Rocket Factory Augsburg's first flight has slipped into 2027.[[ads26]]</li>
-<li>In September 2026 the government put £30m into a £60m package for pads and a second hangar.[[sax60]]</li>
+<li>In September 2026 the government said it would invest £30m, subject to due diligence. With £30m of private money it would finish all three pads, mission control and a second hangar.[[sax60]]</li>
+<li>The government's 2026 strategy wants SaxaVord to become Europe's leading site for polar and Sun-synchronous launches.[[strategy]]</li>
 <li>Orbex, the home-grown contender, ceased operations in February 2026.[[orbex]]</li>
 </ul>
 <h3>What the plan proposes</h3>
 <ul>
 <li><b>Small rockets on land, bigger ones at sea.</b> Lamba Ness has homes about a kilometre away. Medium vehicles go 1.4 km offshore; super-heavy goes 8 km from the nearest house.</li>
-<li><b>Fuel from wind.</b> Shetland wastes wind power for want of a customer. A spaceport can be that customer.</li>
+<li><b>Fuel from wind.</b> Shetland's Viking wind farm threw away 1.1 million MWh in 2025.[[viking]] A spaceport can be the customer it lacks.</li>
 <li><b>Homes before hangars.</b> Unst has 644 people.[[unst]] Housing leads the build order.</li>
 <li><b>An anchor tenant.</b> One medium, reusable rocket company is worth more than five small ones.</li>
 </ul>
@@ -35,7 +36,8 @@ export const REPORTS = [
 <p>Making 1 kg of methane this way releases 4 kg of oxygen. A methalox engine burns about 3.6 kg of oxygen with it. So the plant makes all its own oxidiser, with a little left for breathing air and fish farms, and needs no separate air-separation unit for oxygen. It still needs nitrogen for purging.</p>
 {{methalox}}
 <h3>What it means for the island</h3>
-<p>Viking wind farm has a capacity of 443 MW and is frequently paid to switch off.[[viking]] At 45% output it would make about 1,750 GWh a year. That is enough for roughly 57 super-heavy launches, or 570 medium ones. Power is the limit on heavy launch, so the wind farm must come before Far Deck.</p>
+<p>Shetland's Viking wind farm had 1.1 million MWh go unused in 2025, more than a quarter of all the onshore wind energy Scotland wasted.[[viking]] By our sums, that alone would make the propellant for about 36 super-heavy launches, or 360 medium ones. The energy is already being thrown away.</p>
+<p>Far Deck's full schedule needs more than that, so the plan's own wind farm must open first.</p>
 <h3>The catch</h3>
 <p>Fossil methane is much cheaper today. Statkraft has kept its Shetland hydrogen projects going but stopped developing new ones elsewhere.[[statkraft]] Green propellant makes sense here only if the power is cheap surplus wind, or if customers pay extra for low-carbon launch. The pilot plant exists to find out.</p>` },
 
@@ -116,6 +118,7 @@ export const REPORTS = [
 {{orbit}}
 <h3>Strengths</h3>
 <ul>
+<li><b>An open sky.</b> SaxaVord offers direct, unrestricted headings from 330° to 030°, with no populated areas in the way.[[sxlaunch]]</li>
 <li><b>Sun-synchronous orbit.</b> Satellites pass each place at the same local time every day. The heading is north-north-west, over water.</li>
 <li><b>Polar orbit.</b> Full coverage of the Earth, for weather, ships, ice and defence.</li>
 <li><b>High-inclination constellations</b> that serve northern Europe and the Arctic.</li>
@@ -133,7 +136,7 @@ export const REPORTS = [
 <table class="stack"><thead><tr><th>Company</th><th>Where it is now</th><th>Fit with Unst</th></tr></thead><tbody>
 <tr><td><b>Rocket Lab</b> Neutron</td><td>First flight moved to 2027 after a tank defect.[[neutron]] Bought Munich's Mynaric in April 2026.[[mynaric]]</td><td>Strongest. It has a German arm set up to offer Electron and Neutron launches to Europe,[[rlde]] and we found no announced European pad.</td></tr>
 <tr><td><b>Stoke Space</b> Nova</td><td>First launch from Cape Canaveral targeted for early 2027.[[stokewiki]] Recently raised $1bn.[[stokemoney]]</td><td>Good. Full reuse suits a remote site with few staff. Too busy to look abroad before about 2029.</td></tr>
-<tr><td><b>RFA, HyImpulse, Skyrora</b></td><td>RFA has Pad Fredo.[[wiki]] HyImpulse signed in 2023.[[hyimpulse]] Skyrora holds a suborbital licence.[[skyrora]]</td><td>Already here. They prove the range works, and one may grow into the anchor.</td></tr>
+<tr><td><b>RFA, HyImpulse, Skyrora</b></td><td>RFA has Pad Fredo.[[wiki]] HyImpulse signed in 2023[[hyimpulse]] and has since agreed to fly its SR75 suborbital rocket from here.[[sxhy]] Skyrora holds a suborbital licence.[[skyrora]]</td><td>Already here. They prove the range works, and one may grow into the anchor.</td></tr>
 <tr><td><b>Blue Origin</b> New Glenn</td><td>Flies from Cape Canaveral.</td><td>Too large for any pad before Far Deck. Worth talking to about lunar systems and engines.</td></tr>
 <tr><td><b>SpaceX</b> Starship</td><td>Committed $100bn to Louisiana in August 2026, with a first launch planned for 2029.[[louisiana2]]</td><td>Unlikely to build a third Starbase soon. A possible Far Deck user in the 2040s.</td></tr>
 </tbody></table>
@@ -148,7 +151,7 @@ export const REPORTS = [
 <li><b>Local strings attached.</b> Apprenticeships, open days and a community fund written into the lease.</li>
 </ol>
 <h3>The American question</h3>
-<p>A 2020 agreement lets US rockets fly from UK spaceports as long as US technology is protected.[[tsa]] It does not cover building US rockets here.[[tsa]] So a launch site comes first. A UK factory needs a second agreement, and that negotiation should start now.</p>` },
+<p>A 2020 agreement lets US rockets fly from UK spaceports as long as US technology is protected.[[tsa]] It is not blanket approval: every export still needs permission from the US authorities.[[tsa]] A new UK-US treaty on launch and re-entry licensing is being drawn up.[[strategy]] A launch site should therefore come first. Building US rockets in Britain is a harder question, and that conversation should start now.</p>` },
 
 { id: 'penny', g: 'Industry and money', n: 'What a penny buys', s: 'From 0.14% to 1% of public spending.', b: `
 <p class="lead">Penny for Space asks for one penny in every pound of government spending to go to space.[[penny]] Today it is about 0.14 of a penny.[[relaunch]]</p>
@@ -209,12 +212,12 @@ export const REPORTS = [
 <h3>Already done</h3>
 <ul>
 <li><b>Unlimited liability.</b> The Space Industry (Indemnities) Act 2025 requires every operator licence to state a limit.[[indemnity]] The RFA and Skyrora licences set it at £10.5m.[[indemnity2]]</li>
-<li><b>US rockets.</b> The Technology Safeguards Agreement has allowed them since 2020.[[tsa]]</li>
+<li><b>US rockets.</b> The Technology Safeguards Agreement, signed in 2020, lets US companies operate from UK spaceports.[[tsa]]</li>
 </ul>
 <h3>Five reforms this plan needs</h3>
 <ol class="steps">
 <li><b>Lift the launch cap by evidence.</b> Raise the 30-a-year limit in steps, as measured noise and wildlife results allow.</li>
-<li><b>License vehicles once.</b> A rocket approved in the US or EU should get a short UK review, not a full repeat.</li>
+<li><b>License vehicles once.</b> The government is already looking at simpler licences for repeat missions.[[strategy]] Go further: a rocket approved in the US or EU should get a short UK review, not a full repeat.</li>
 <li><b>Write rules for offshore pads.</b> No clear route exists for a launch platform outside a land spaceport. Pad 4 and Far Deck depend on it.</li>
 <li><b>Join up consents.</b> One application to cover the CAA, marine licensing, planning and heritage.</li>
 <li><b>Make re-entry routine.</b> Returning capsules need booked sea and air slots, as ships and aircraft have.</li>
@@ -224,7 +227,7 @@ export const REPORTS = [
 <p>Flight-termination rules, independent accident investigation and the summer closure for nesting birds. Public trust is what allows everything else.</p>` },
 
 { id: 'community', g: 'Public interest', n: 'Island and environment', s: 'What Unst gains, risks and gets to decide.', b: `
-<p class="lead">Unst had 644 residents in 2022.[[unst]] SaxaVord says it already employs over 80 people across the isles.[[saxjobs]] This plan could bring more than three thousand jobs. Done badly, that would swamp the place it claims to help.</p>
+<p class="lead">Unst had 644 residents in 2022.[[unst]] SaxaVord says it employed over 85 staff in 2025.[[sxbro]] This plan could bring more than three thousand jobs. Done badly, that would swamp the place it claims to help.</p>
 <h3>Commitments built into the design</h3>
 <ul>
 <li><b>The birds get their season.</b> No launches from mid-May to the end of June, as already agreed.[[window]] The model keeps this in every scenario.</li>
@@ -275,6 +278,8 @@ export const REPORTS = [
 </ul>
 <h3>Space tourism itself</h3>
 <p>Suborbital passenger flights are possible from here, but we have left them out. They would need a very different safety case, and they are not what the island needs first. Training stays and habitat weekends are easier, safer and open to far more people.</p>
+<h3>Launch days</h3>
+<p>SaxaVord already offers its limited viewing passes to Unst residents first, and streams launches online for everyone else.[[sxview]] This plan keeps that order.</p>
 <h3>Numbers</h3>
 <p>At 40,000 visitors a year, Unst would see about 60 for each current resident. Visitor caps, coaches from the ferry and timed tickets are part of the plan from the start.</p>` },
 

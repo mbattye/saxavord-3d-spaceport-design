@@ -46,7 +46,7 @@ Positions are in metres east (`x`) and south (`z`) of 60.80° N, 0.80° W. You c
 ## How far to trust it
 
 - **Real:** terrain, coastline, roads, buildings, lochs and nature reserves.
-- **Published facts:** numbered references in the reports. Most were read as search extracts in December 2026, not as full documents. Check the original before quoting one in public.
+- **Published facts:** numbered references in the reports. Facts from SaxaVord, GOV.UK, the CAA and Shetland News were checked against the original pages in December 2026. Most of the others were seen only as search extracts. Check the original before quoting one in public.
 - **Calculated:** fuel, orbit, heating and shielding figures, from standard equations.
 - **Our estimates:** every new facility, cost, date, job count and hazard circle.
 

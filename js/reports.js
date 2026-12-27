@@ -17,7 +17,7 @@ export const REPORTS = [
 <li><b>An anchor tenant.</b> One medium, reusable rocket company is worth more than five small ones.</li>
 </ul>
 <h3>What the penny changes</h3>
-<p>Move the funding slider and the island changes. At today's 0.14% share, the money covers the pads, a ground station and a modest campus by 2050. At 1%, everything on the map is open by the early 2040s.</p>
+<p>Move the funding slider and the island changes. At today's 0.14% share, the money covers the pads, a ground station and a modest campus by 2050. At 1%, everything on the map is open by 2044.</p>
 {{growth}}
 <h3>How to read the numbers</h3>
 <p>Numbers with a reference come from a published source. Numbers from the calculators are worked out from physics you can check. Costs, dates, job counts and layouts for the new facilities are our concept estimates: a starting point for argument, not a forecast.</p>` },
@@ -156,7 +156,7 @@ export const REPORTS = [
 { id: 'penny', g: 'Industry and money', n: 'What a penny buys', s: 'From 0.14% to 1% of public spending.', b: `
 <p class="lead">Penny for Space asks for one penny in every pound of government spending to go to space.[[penny]] Today it is about 0.14 of a penny.[[relaunch]]</p>
 <h3>In pounds</h3>
-<p>The OBR expects public spending of £1,449bn in 2026-27.[[obr]] One per cent of that is about £14.5bn a year. The campaign's own figure is £12bn,[[hague]] from an earlier year's budget. Today's share works out near £2bn, which fits with the £7.8bn the 2026 strategy commits up to 2030.[[tnw]]</p>
+<p>The campaign puts one per cent at £12bn a year,[[hague]] and this model uses that figure. It is on the cautious side: the OBR expects total public spending of £1,449bn in 2026-27,[[obr]] and one per cent of that would be about £14.5bn. For comparison, the government's 2026 strategy commits £7.8bn in total up to 2030.[[tnw]]</p>
 {{growth}}
 <h3>How the model works</h3>
 <ol class="steps">

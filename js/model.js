@@ -2,7 +2,7 @@
 import { FACILITIES } from './facilities.js';
 export const Y0 = 2026, Y1 = 2050;
 export const A = {
-  tme: 1449,          // £bn UK public spending 2026-27 (OBR)
+  tme: 1200,          // £bn a year: the total implied by the campaign's figure of £12bn for 1% (the OBR total for 2026-27 is 1449)
   base: 0.14,         // % of public spending on space today (Penny for Space)
   baseGrant: 7.5,     // £m a year: today's £30m SaxaVord award spread over four years
   uplift: 5,          // % of NEW space money that goes to launch infrastructure on Unst (assumption)

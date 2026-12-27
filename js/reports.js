@@ -168,7 +168,8 @@ export const REPORTS = [
 <h3>Return on the money</h3>
 <p>The UK space industry earned £18.6bn in 2022/23, with 55,550 direct jobs and a further 81,400 in the supply chain.[[size]] That is about 1.5 supplier jobs for each direct one, and it is the ratio used here for jobs beyond Unst.</p>
 <h3>What it does not show</h3>
-<p>Prices are held at 2026 levels. The model ignores running costs, cost overruns and the chance that a launch company fails. Big projects often cost much more than their first estimate, so treat the dates as best cases.</p>` },
+<p>Prices are held at 2026 levels. The model ignores running costs, cost overruns and the chance that a launch company fails. Big projects often cost much more than their first estimate, so treat the dates as best cases.</p>
+<p>At the full penny, more money reaches Unst by 2050 than the places on the map cost to build. The rest is not allocated here. It is the margin for running costs and overruns.</p>` },
 
 { id: 'supply', g: 'Industry and money', n: 'Supplying and staffing the site', s: 'How rockets, fuel, food and people reach the top of Britain.', b: `
 <p class="lead">Today everything reaches Unst by an overnight ship to Lerwick, roughly 80 km of road and two ferries. A spaceport launching twice a week cannot run on that.</p>

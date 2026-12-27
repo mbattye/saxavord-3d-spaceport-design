@@ -6,11 +6,12 @@ Made for the PennyForSpace project. This is a concept, not a SaxaVord Spaceport 
 
 ## What is in it
 
-- **3D model** of Unst built from real elevation data, with 36 places, day, midsummer dusk and winter night, a walk mode and rocket launches
-- **2D site plan** drawn as a nautical chart, with nature reserves, indicative hazard areas and an A3 print layout
+- **2D site plan** that opens first: 11 areas coloured by use, a colour key that highlights similar places, nature reserves, indicative hazard areas and an A3 print layout
+- **3D model** of Unst built from real elevation data. Choose any of the 36 places on the plan to fly there. It has day, midsummer dusk and winter night, a walk mode and rocket launches
 - **Guided tour** of 13 stops, from 2026 to 2050, with auto-play and read-aloud
 - **16 reports** on fuel, habitats, aerocapture, manufacturing in orbit, mining, orbits, supply, staffing, regulation, funding, community, defence, tourism and risk
 - **Growth model** with controls for the year, the share of public spending, private matching and regulation
+- **Review page** (`review.html`) that lists every figure, assumption and claim with its source
 - **Calculators** for methane fuel, aerocapture, launch heading, funding and staffing
 
 ## Run it
@@ -27,19 +28,35 @@ Then open `http://localhost:8000`. Opening `index.html` directly from disk will 
 
 In the repository, open Settings, then Pages. Choose "Deploy from a branch", then `main` and `/ (root)`. All paths are relative, so it also works on a custom domain.
 
-## Change it
+## Review it and change it
+
+Open `review.html` to see every figure, assumption and claim in one place, with its source and a link for comments. The two spreadsheets in `data/` have `review` and `comment` columns for recording what the group agrees.
+
+After an edit, this finds broken rows, missing sources and tour stops set too early, and prints the headline results. It needs [Node.js](https://nodejs.org) 22 or later.
+
+```bash
+node tools/check.mjs
+```
+
+You can also edit the spreadsheets on GitHub. The site updates a few minutes after you save, and `review.html` shows any errors at the top.
+
+In `data/places.csv`, row order is build order. Keep each `id` as it is, because the text and the 3D shape are matched to it. Adding a new place also needs text in `js/facilities.js` and a shape in `js/builders.js`.
+
 
 | To change | Edit |
 |---|---|
-| Places, costs, jobs, opening years, positions | `js/facilities.js` |
+| Costs, jobs, opening years, positions, build order | `data/places.csv` |
+| Funding and launch assumptions | `data/assumptions.csv` |
+| Descriptions of places, areas and their colours | `js/facilities.js` |
 | Reports | `js/reports.js` |
 | References | `js/sources.js` |
-| Funding and launch assumptions | `js/model.js` |
+| How the growth model works | `js/model.js` |
 | Tour stops | `js/tour.js` |
 | 3D shapes | `js/builders.js`, `js/rockets.js` |
+| Which sources count as checked | `js/check.js` |
 | Colours and layout | `css/style.css` |
 
-Positions are in metres east (`x`) and south (`z`) of 60.80° N, 0.80° W. You can link straight to a page with, for example, `#report-fuel`, `#place-pad4`, `#plan` or `#tour`.
+Positions are in metres east (`x`) and south (`z`) of 60.80° N, 0.80° W. You can link straight to a page with, for example, `#report-fuel`, `#area-airport`, `#cat-launch`, `#place-pad4`, `#model` or `#tour`.
 
 `tools/bake_terrain.py` made the files in `data/` and the ground images. You only need it to rebuild the landscape.
 

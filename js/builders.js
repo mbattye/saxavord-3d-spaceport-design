@@ -1,3 +1,4 @@
+import { turbines } from './facilities.js';
 // One function per facility. k = Kit centred on the facility; distances in metres, north is -z.
 const TAU = Math.PI * 2;
 const NORDIC = ['ochre', 'red', 'blue', 'green', 'white', 'cream', 'orange'];
@@ -28,7 +29,6 @@ function homes(k, n, cols, dx, dz, ry = 0) {
   for (let i = 0; i < n; i++) { const a = (i % cols - (cols - 1) / 2) * dx, r = Math.floor(i / cols), b = (r - (rows - 1) / 2) * dz + (i % cols % 2) * 5; const x = a * c + b * s, z = -a * s + b * c;
     if (k.y(x, z) < 3) continue; k.bld(15 + (i % 3) * 4, 5.2, 7.2, x, z, NORDIC[Math.floor(rnd() * NORDIC.length)], { roof: 'gable', ry: ry + (rnd() - .5) * .16, rm: i % 4 ? 'dark' : 'turf', win: 2 }); }
 }
-function turbines(k, n, cols, sp) { k.turbines = []; for (let i = 0; i < n; i++) k.turbines.push([(i % cols - cols / 2) * sp + (Math.floor(i / cols) % 2) * sp / 2, (Math.floor(i / cols) - n / cols / 2) * sp]); }
 export const BUILD = {
   fredo: k => pad(k, 30, { mast: 'red' }), eliz: k => pad(k, 30, { mast: 'blue' }), calum: k => pad(k, 30, { mast: 'yellow' }),
   integ(k) { const t = k.bld(66, 13, 30, 0, 0, 'white', { roof: 'barrel', rm: 'clad', door: 16, win: 1 }); k.apron(90, 30, 0, 34, 'tarmac'); k.bld(26, 6, 14, 60, -4, 'cream', { roof: 'gable' }); },
@@ -106,7 +106,7 @@ export const BUILD = {
   health(k) { k.bld(60, 9, 20, 0, 0, 'white', { roof: 'gable', rm: 'red', win: 2 }); k.bld(24, 7, 30, 32, 22, 'cream', { roof: 'turf', win: 1, sideWin: true }); const y = k.apron(24, 24, -44, 24, 'dark'); k.cyl(9, 9, .3, -44, y, 24, 'white', 32); k.cyl(8.2, 8.2, .4, -44, y, 24, 'dark', 32); },
   crew(k) { k.bld(56, 15, 44, 0, 0, 'white', { roof: 'barrel', rm: 'clad', win: 1 }); const y = k.y(56, 0); k.cyl(18, 18, 10, 56, y - 1, 0, 'cream', 36); k.cyl(18.6, 18.6, 1, 56, y + 9, 0, 'dark', 36); k.bld(50, 9, 16, -14, 44, 'timber', { roof: 'turf', win: 2 }); k.cyl(11, 11, 7, -48, k.y(-48, -4) - 1, -4, 'clad', 30); },
   tunnel(k) { const y = k.y(0, 0); k.box(26, 9, 60, 0, y - 1, 0, 'concrete', .7); k.box(30, 3, 62, 0, y + 8, 0, 'turf', .7); for (const s of [-6, 6]) k.box(9, 6, .6, s * Math.cos(.7) + 30.2 * Math.sin(.7), y, -s * Math.sin(.7) + 30.2 * Math.cos(.7), 'black', .7); },
-  wind1: k => turbines(k, 33, 8, 1050), wind2: k => turbines(k, 67, 10, 1150),
+  wind1: k => { k.turbines = turbines('wind1'); }, wind2: k => { k.turbines = turbines('wind2'); },
   prop(k) {
     const y = k.jacket(300, 180, 0, 0, 26); for (let i = 0; i < 8; i++) k.cyl(15, 15, 24, -120 + (i % 4) * 36, y, i < 4 ? -56 : 56, i % 4 === 3 ? 'orange' : 'frost', 30); for (let i = 0; i < 8; i++) k.ball(15, -120 + (i % 4) * 36, y + 24, i < 4 ? -56 : 56, i % 4 === 3 ? 'orange' : 'frost', .35);
     for (let i = 0; i < 5; i++) k.bld(20, 13, 60, 40 + i * 24, -44, i % 2 ? 'white' : 'clad', { at: y, roof: 'flat', win: 0 }); for (let i = 0; i < 6; i++) k.cyl(2.4, 2.4, 34 + (i % 3) * 8, 40 + i * 12, y, 20, 'steel'); k.bld(40, 22, 22, 122, 60, 'white', { at: y, win: 5 }); k.cyl(13, 13, 1, 122, y + 23, 60, 'green', 28); k.mast(60, 60, y, 66, 5, 'yellow');

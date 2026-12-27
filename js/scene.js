@@ -4,7 +4,7 @@ import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js';
 import { Kit, MATS } from './kit.js';
 import { BUILD } from './builders.js';
 import { rocket, flameMat, DIM } from './rockets.js';
-import { FACILITIES, byId } from './facilities.js';
+import { FACILITIES, AREAS, CATS, byId } from './facilities.js';
 
 const NOISE = `float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -34,13 +34,26 @@ export async function createScene(canvas, onProgress) {
       const u = i - a, v = j - b, k = b * g.nx + a; return ((g.h[k] * (1 - u) + g.h[k + 1] * u) * (1 - v) + (g.h[k + g.nx] * (1 - u) + g.h[k + g.nx + 1] * u) * v) / 10; }
     return -45;
   }
+  // ---- area colours, painted into one texture that both the ground and the sea read ----
+  const ZB = [-11000, -7000, 16500, 16500], zc = document.createElement('canvas'), zs = (lite ? 1024 : 2048) / (ZB[2] - ZB[0]); zc.width = (ZB[2] - ZB[0]) * zs; zc.height = (ZB[3] - ZB[1]) * zs;
+  const zt = new THREE.CanvasTexture(zc); zt.premultiplyAlpha = true; zt.colorSpace = THREE.SRGBColorSpace; zt.flipY = false;
+  const ZU = { zt: { value: zt }, zb: { value: new THREE.Vector4(...ZB) }, zk: { value: 1 } };
+  function paintZones(live, cat) {
+    const c = zc.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, zc.width, zc.height); c.setTransform(zs, 0, 0, zs, -ZB[0] * zs, -ZB[1] * zs); c.lineJoin = c.lineCap = 'round';
+    for (const a of AREAS) for (const h of a.shapes || []) { if (!h.ids.some(i => live.has(i)) || cat && !a.items.some(f => f.cat === cat)) continue;
+      const p = new Path2D(); h.pts.forEach(([x, z], i) => i ? p.lineTo(x, z) : p.moveTo(x, z)); if (h.pts.length < 2) p.lineTo(h.pts[0][0] + 1, h.pts[0][1]); else p.closePath();
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = c.strokeStyle = CATS[a.cat].color; c.lineWidth = a.pad * 2; c.stroke(p); c.fill(p); }
+    zt.needsUpdate = true;
+  }
+  const ZONE = 'uniform sampler2D zt;uniform vec4 zb;uniform float zk;vec4 zone(vec2 p){vec2 q=(p-zb.xy)/(zb.zw-zb.xy);if(zk<=0.||q.x<0.||q.x>1.||q.y<0.||q.y>1.)return vec4(0.);return texture2D(zt,q)*zk;}';
   // ---- terrain ----
-  const groundMat = map => { const m = new THREE.MeshStandardMaterial({ map, roughness: 1 }); m.onBeforeCompile = s => {
+  const groundMat = map => { const m = new THREE.MeshStandardMaterial({ map, roughness: 1 }); m.onBeforeCompile = s => { Object.assign(s.uniforms, ZU);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + NOISE).replace('#include <map_fragment>', `#include <map_fragment>
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + NOISE + ZONE).replace('#include <map_fragment>', `#include <map_fragment>
       float dd=distance(cameraPosition,vW);float n1=fbm(vW.xz*.09),n2=fbm(vW.xz*.7);diffuseColor.rgb*=mix(1.,.72+.56*n1,.75);diffuseColor.rgb*=mix(1.,.62+.76*n2,smoothstep(1800.,120.,dd));
       float cl=smoothstep(.62,.35,normalize(cross(dFdx(vW),dFdy(vW))).y*sign(normalize(cross(dFdx(vW),dFdy(vW))).y));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.205,.18)*(.6+.8*fbm(vec2(vW.x+vW.z,vW.y*3.)*.12)),cl*.85);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.15,.13),smoothstep(3.,0.,vW.y)*.6);`); }; return m; };
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.15,.13),smoothstep(3.,0.,vW.y)*.6);
+      vec4 zz=zone(vW.xz)*mix(.0,.58,smoothstep(500.,5000.,dd));diffuseColor.rgb=diffuseColor.rgb*(1.-zz.a)+zz.rgb*(.55+.45*n1);`); }; return m; };
   function terrain(g, map, hole) {
     const st = lite && !hole ? 1 : 1, nx = g.nx, nz = g.nz, pos = new Float32Array(nx * nz * 3), uv = new Float32Array(nx * nz * 2), idx = [];
     for (let j = 0, p = 0, q = 0; j < nz; j++) for (let i = 0; i < nx; i++) { pos[p++] = g.x0 + i * g.step; pos[p++] = g.h[j * nx + i] / 10; pos[p++] = g.z0 + j * g.step; uv[q++] = i / (nx - 1); uv[q++] = 1 - j / (nz - 1); }
@@ -61,7 +74,7 @@ export async function createScene(canvas, onProgress) {
     const g = new THREE.BufferGeometry().setFromPoints(P), col = new Float32Array(C.length * 3); C.forEach((k, i) => k.toArray(col, i * 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; scene.add(m); }
   // ---- sky and sea ----
-  const U = { t: { value: 0 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, zen: { value: new THREE.Color() }, deep: { value: new THREE.Color() }, skyc: { value: new THREE.Color() }, au: { value: 0 }, si: { value: 1 }, shore: { value: shore }, box: { value: new THREE.Vector4(meta.shore.x0, meta.shore.z0, meta.shore.x1, meta.shore.z1) }, fd: { value: scene.fog.density } };
+  const U = { t: { value: 0 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, zen: { value: new THREE.Color() }, deep: { value: new THREE.Color() }, skyc: { value: new THREE.Color() }, au: { value: 0 }, si: { value: 1 }, shore: { value: shore }, box: { value: new THREE.Vector4(meta.shore.x0, meta.shore.z0, meta.shore.x1, meta.shore.z1) }, fd: { value: scene.fog.density }, ...ZU };
   const sky = new THREE.Mesh(new THREE.SphereGeometry(80000, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: U, vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `uniform vec3 sunDir,sunCol,hor,zen;uniform float t,au,si;varying vec3 d;${NOISE}
     void main(){vec3 v=normalize(d);float h=max(v.y,0.);vec3 c=mix(hor,zen,pow(smoothstep(0.,.75,h),.62));float s=max(dot(v,sunDir),0.);
@@ -74,13 +87,13 @@ export async function createScene(canvas, onProgress) {
     #include <colorspace_fragment>
     }` })); sky.renderOrder = -2; scene.add(sky);
   const sea = new THREE.Mesh(new THREE.CircleGeometry(70000, 96).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-    fragmentShader: `uniform vec3 sunDir,sunCol,hor,deep,skyc;uniform float t,si,fd;uniform sampler2D shore;uniform vec4 box;varying vec3 w;${NOISE}
+    fragmentShader: `uniform vec3 sunDir,sunCol,hor,deep,skyc;uniform float t,si,fd;uniform sampler2D shore;uniform vec4 box;varying vec3 w;${NOISE}${ZONE}
     float H(vec2 p){return fbm(p*.018+vec2(t*.05,t*.03))*2.4+fbm(p*.07-vec2(t*.12,t*.05))*.9+fbm(p*.31+vec2(-t*.25,t*.2))*.28;}
     void main(){vec3 V=cameraPosition-w;float D=length(V);V/=D;float e=.9+D*.0016;float k=1./(1.+D*.0009);vec2 p=w.xz;float h0=H(p);vec3 N=normalize(vec3((h0-H(p+vec2(e,0.)))*k*.9/e*1.5,1.,(h0-H(p+vec2(0.,e)))*k*.9/e*1.5));
     float F=.03+.97*pow(1.-max(dot(N,V),0.),5.);F=min(F,.75);
     vec2 uv=(w.xz-box.xy)/(box.zw-box.xy);float s=1.;if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.)s=texture2D(shore,vec2(uv.x,1.-uv.y)).r;
     float m=s*510.;vec3 base=mix(deep*1.0+vec3(.015,.13,.12)*min(si,1.6)*.75,deep,smoothstep(0.,260.,m));
-    base*=.85+.3*fbm(p*.0011+3.);vec3 c=mix(base,skyc,F);
+    base*=.85+.3*fbm(p*.0011+3.);vec4 zz=zone(p)*mix(.0,.5,smoothstep(700.,6000.,D));base=base*(1.-zz.a)+zz.rgb*.75;vec3 c=mix(base,skyc,F);
     vec3 Hf=normalize(sunDir+V);c+=sunCol*pow(max(dot(N,Hf),0.),220.)*si*1.1;c+=sunCol*pow(max(dot(N,Hf),0.),24.)*si*.05;
     float fo=smoothstep(26.,0.,m+10.*sin(t*.5+fbm(p*.02)*9.)+14.*(fbm(p*.11+t*.04)-.5));c=mix(c,vec3(.93,.96,.97)*(.25+.75*min(si/2.2,1.)),fo*.7);
     float cap=smoothstep(.8,.92,fbm(p*vec2(.05,.11)+t*.06)+.2*fbm(p*.5))*k*.4;c=mix(c,vec3(.9)*(.2+.8*min(si/2.2,1.)),cap*.5);
@@ -110,7 +123,8 @@ export async function createScene(canvas, onProgress) {
   const craneKit = (x, z, h) => { const k = new Kit(height, x, z), y = Math.max(height(x, z), 2); k.mast(h, 0, y, 0, 3, 'yellow'); k.box(h * 1.1, 2, 2, h * .3, y + h, 0, 'yellow'); k.box(5, 4, 4, -h * .22, y + h - 3, 0, 'concrete'); k.beam([h * .7, y + h, 0], [h * .7, y + h * .4, 0], .2, 'dark'); const g = k.build(); g.position.set(x, 0, z); g.visible = false; scene.add(g); return g; };
   const cranes = Object.fromEntries(FACILITIES.filter(f => f.phase && !f.id.startsWith('wind')).map(f => [f.id, craneKit(f.x + 14, f.z + 10, f.size === 'heavy' ? 150 : 48)]));
   const goal = {};
-  function setBuilt(live, soon) { const L = new Set(live.map(f => f.id)), S = new Set(soon.map(f => f.id)); for (const f of FACILITIES) goal[f.id] = L.has(f.id) ? 1 : 0; for (const id in cranes) cranes[id].visible = S.has(id); }
+  let zl = new Set(), zcat = null;
+  function setBuilt(live, soon) { const L = new Set(live.map(f => f.id)); if (L.size !== zl.size || [...L].some(i => !zl.has(i))) { zl = L; paintZones(L, zcat); } const S = new Set(soon.map(f => f.id)); for (const f of FACILITIES) goal[f.id] = L.has(f.id) ? 1 : 0; for (const id in cranes) cranes[id].visible = S.has(id); }
   // ---- launch ----
   const N = 420, sp = { i: 0, pos: new Float32Array(N * 3), life: new Float32Array(N).fill(9), size: new Float32Array(N), vel: new Float32Array(N * 3) };
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp.pos, 3)); sg.setAttribute('life', new THREE.BufferAttribute(sp.life, 1)); sg.setAttribute('sz', new THREE.BufferAttribute(sp.size, 1));
@@ -119,8 +133,9 @@ export async function createScene(canvas, onProgress) {
   const flash = new THREE.PointLight(0xffb060, 0, 4000, 1.4); scene.add(flash);
   let L = null; const HEAD = -15.5 * Math.PI / 180, dirX = Math.sin(HEAD), dirZ = -Math.cos(HEAD);
   function resetRocket(p) { const { booster: b, upper: u } = p.r.userData; for (const o of [b, u]) { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.visible = true; o.userData.flame.visible = false; } }
+  function endLaunch() { if (!L) return; resetRocket(L.p); L = null; flash.intensity = 0; api.onLaunch?.(null); }
   function launch(id) {
-    if (L) { resetRocket(L.p); L = null; } const p = pads[id]; if (!p || !goal[id]) return false; objs[id].visible = true; objs[id].scale.y = 1;
+    endLaunch(); const p = pads[id]; if (!p || !goal[id]) return false; objs[id].visible = true; objs[id].scale.y = 1;
     const big = DIM[p.f.size].h, d = big * 7 + 260; flyTo({ x: p.f.x, y: p.y + big * .5, z: p.f.z, dist: d, az: p.f.size === 'small' ? 200 : 235, el: 7 }, 1.6);
     L = { p, t: -4, sep: false, big, done: false }; return true;
   }
@@ -134,22 +149,22 @@ export async function createScene(canvas, onProgress) {
     else {
       if (!L.sep) { L.sep = true; b.userData.flame.visible = false; u.userData.flame.visible = true; L.from = b.position.clone(); L.fr = b.rotation.clone(); }
       set(u); if (t > 40) u.visible = false;
-      const back = size !== 'small', land = objs.landing.visible && size === 'medium' ? [byId.landing.x - bx, objs.landY - p.y, byId.landing.z - bz] : [0, 0, 0];
+      const back = size !== 'small', land = objs.landing?.visible && size === 'medium' ? [byId.landing.x - bx, objs.landY - p.y, byId.landing.z - bz] : [0, 0, 0];
       const s = Math.min(1, (t - 24) / 24);
       if (back) { const e = s * s * (3 - 2 * s), h = L.from.y; b.position.set(L.from.x + (land[0] - L.from.x) * Math.min(1, e * 1.15), land[1] + (h - land[1]) * (1 - s) ** 2 * (1 + 1.6 * s), L.from.z + (land[2] - L.from.z) * Math.min(1, e * 1.15)); const q = Math.max(0, 1 - s * 1.7); b.rotation.set(L.fr.x * q, 0, L.fr.z * q); b.userData.flame.visible = (s > .08 && s < .22) || (s > .8 && s < .998); if (s > .8 && s < .99) puff(bx + b.position.x, p.y + b.position.y - 4, bz + b.position.z, S0, (Math.random() - .5) * 20, 0, (Math.random() - .5) * 20); }
       else { b.position.y -= dt * 260; b.rotation.x += dt * .5; if (b.position.y < -80) b.visible = false; }
       if (s >= 1 && t > 53) { resetRocket(p); L = null; api.onLaunch?.(null); return; }
     }
-    const tr = t < 26 ? u : (size === 'small' ? u : b), aim = new THREE.Vector3(bx + tr.position.x, p.y + tr.position.y + big * .4, bz + tr.position.z); if (!fly && t > 26 && size !== 'small') { ctl.target.lerp(aim, 1 - Math.exp(-dt * 4)); const o = place({ x: aim.x, y: Math.max(aim.y, 60), z: aim.z, dist: big * 9 + 160, az: 215, el: 14 }); cam.position.lerp(o, 1 - Math.exp(-dt * .55)); } else if (!fly && t > 0) { ctl.target.lerp(aim, 1 - Math.exp(-dt * 5)); const far = cam.position.distanceTo(aim), lim = big * 14 + 900; if (far > lim) cam.position.lerp(aim, 1 - Math.pow(lim / far, dt * 1.6)); }
-    api.onLaunch?.({ t, id: p.f.id, phase: t < 0 ? 'Ignition' : t < 9 ? 'Climbing over the Norwegian Sea' : t < 24 ? 'Pitching north-north-west for Sun-synchronous orbit' : size === 'small' ? 'Second stage burning; first stage falls in the cleared sea area' : t < 43 ? 'Booster turning back; upper stage carries on to orbit' : 'Booster landing burn' });
+    const tr = t < 26 ? u : (size === 'small' ? u : b), aim = new THREE.Vector3(bx + tr.position.x, p.y + tr.position.y + big * .4, bz + tr.position.z); if (L.free) { /* the visitor has taken the camera */ } else if (!fly && t > 26 && size !== 'small') { ctl.target.lerp(aim, 1 - Math.exp(-dt * 4)); const o = place({ x: aim.x, y: Math.max(aim.y, 60), z: aim.z, dist: big * 9 + 160, az: 215, el: 14 }); cam.position.lerp(o, 1 - Math.exp(-dt * .55)); } else if (!fly && t > 0) { ctl.target.lerp(aim, 1 - Math.exp(-dt * 5)); const far = cam.position.distanceTo(aim), lim = big * 14 + 900; if (far > lim) cam.position.lerp(aim, 1 - Math.pow(lim / far, dt * 1.6)); }
+    api.onLaunch?.({ t, free: !!L.free, id: p.f.id, phase: t < 0 ? 'Ignition' : t < 9 ? 'Climbing over the Norwegian Sea' : t < 24 ? 'Pitching north-north-west for Sun-synchronous orbit' : size === 'small' ? 'Second stage burning; first stage falls in the cleared sea area' : t < 43 ? 'Booster turning back; upper stage carries on to orbit' : 'Booster landing burn' });
   }
   // ---- camera ----
   let fly = null, walk = null;
   const place = o => { const a = o.az * Math.PI / 180, e = o.el * Math.PI / 180; return new THREE.Vector3(o.x + Math.sin(a) * Math.cos(e) * o.dist, o.y + Math.sin(e) * o.dist, o.z - Math.cos(a) * Math.cos(e) * o.dist); };
-  function flyTo(o, dur = 2.4) { if (walk) stopWalk(); const p1 = place(o), t1 = new THREE.Vector3(o.x, o.y, o.z), gy = Math.max(0, height(p1.x, p1.z)) + 12; if (p1.y < gy) p1.y = gy; if (reduce || !dur) { cam.position.copy(p1); ctl.target.copy(t1); fly = null; return; } fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1, t1, t: 0, dur, arc: Math.min(1400, cam.position.distanceTo(p1) * .16) }; }
-  canvas.addEventListener('pointerdown', () => { fly = null; }); canvas.addEventListener('wheel', () => { fly = null; }, { passive: true });
+  function flyTo(o, dur = 2.4) { if (walk) stopWalk(); const p1 = place(o), t1 = new THREE.Vector3(o.x, o.y, o.z), gy = Math.max(0, height(p1.x, p1.z)) + 12; if (p1.y < gy) p1.y = gy; if (reduce || !dur) { cam.position.copy(p1); ctl.target.copy(t1); fly = null; return; } fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1, t1, t: 0, dur, arc: o.flat ? 0 : Math.min(1400, cam.position.distanceTo(p1) * .16) }; }
+  const take = () => { fly = null; if (L) L.free = true; }; canvas.addEventListener('pointerdown', take); canvas.addEventListener('wheel', take, { passive: true });
   const keys = {}; const kd = e => { if (walk && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { keys[e.code] = e.type === 'keydown'; if (/Arrow|Space/.test(e.code)) e.preventDefault(); if (e.code === 'Escape') api.stopWalk(); } }; addEventListener('keydown', kd); addEventListener('keyup', kd);
-  function startWalk(id) { const f = byId[id || 'museum'], t = ctl.target; const x = id ? f.x + 60 : t.x, z = id ? f.z + 70 : t.z; const onLand = height(x, z) > 1; fly = null; ctl.enabled = false; walk = { x: onLand ? x : -2180, z: onLand ? z : 800, yaw: Math.atan2(f.x - x, -(f.z - z)), pitch: .05 }; return onLand; }
+  function startWalk(id) { endLaunch(); const f = byId[id || 'museum'], t = ctl.target; const x = id ? f.x + 60 : t.x, z = id ? f.z + 70 : t.z; const onLand = height(x, z) > 1; fly = null; ctl.enabled = false; walk = { x: onLand ? x : -2180, z: onLand ? z : 800, yaw: Math.atan2(f.x - x, -(f.z - z)), pitch: .05 }; return onLand; }
   function stopWalk() { if (!walk) return; walk = null; ctl.enabled = true; const d = new THREE.Vector3(); cam.getWorldDirection(d); ctl.target.copy(cam.position).addScaledVector(d, 200); ctl.target.y = Math.max(ctl.target.y, 5); cam.position.y += 60; api.onWalkEnd?.(); }
   let drag = null; canvas.addEventListener('pointerdown', e => { if (walk) { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); } }); canvas.addEventListener('pointermove', e => { if (walk && drag) { walk.yaw -= (e.clientX - drag[0]) * .0032; walk.pitch = Math.max(-1.2, Math.min(1.3, walk.pitch + (e.clientY - drag[1]) * .0032)); drag = [e.clientX, e.clientY]; } }); canvas.addEventListener('pointerup', () => drag = null);
   // picking
@@ -173,7 +188,9 @@ export async function createScene(canvas, onProgress) {
     R.render(scene, cam); api.onFrame?.();
   }
   const project = (x, y, z) => { V.set(x, y, z); const d = V.distanceTo(cam.position); V.project(cam); return { x: (V.x + 1) / 2 * W, y: (1 - V.y) / 2 * H, d, on: V.z < 1 && Math.abs(V.x) < 1.05 && Math.abs(V.y) < 1.05 }; };
-  const view = (id, o = {}) => { const f = byId[id], d = o.dist || Math.max(230, Math.min(9000, f.size3 * 2.1)); flyTo({ x: f.x, y: Math.max(8, Math.min(f.top, 140) * .45), z: f.z, dist: d, az: o.az ?? 215, el: o.el ?? 20 }, o.dur ?? 2.6); };
-  const api = { lift: v => { lift = v; W = 0; }, flyTo, view, setBuilt, setLight, launch, launching: () => L && L.p.f.id, startWalk, stopWalk, walking: () => !!walk, project, height, meta, canLaunch: id => !!pads[id], pause: v => { run = !v; last = performance.now(); }, heading: () => Math.atan2(ctl.target.x - cam.position.x, -(ctl.target.z - cam.position.z)), start: () => { size(); requestAnimationFrame(frame); }, dbg: { cam, ctl, R, scene } };
+  const view = (id, o = {}) => { const f = byId[id], d = o.dist || Math.max(230, Math.min(9000, f.size3 * 2.1)); flyTo({ x: f.x, y: Math.max(8, Math.min(f.top, 140) * .45), z: f.z, dist: d, az: o.az ?? 215, el: o.el ?? 20, flat: o.flat }, o.dur ?? 2.6); };
+  // start the 3D camera directly above what the 2D plan was showing, so the switch reads as one movement
+  const above = e => { size(); const f = Math.tan(cam.fov / 2 * Math.PI / 180); flyTo({ x: e.x, y: 0, z: e.z, dist: Math.min(25500, e.h / 2 / f), az: 180, el: 88.5 }, 0); };
+  const api = { lift: v => { lift = v; W = 0; }, flyTo: (...a) => { endLaunch(); flyTo(...a); }, view: (...a) => { endLaunch(); view(...a); }, above, endLaunch, follow: () => { if (L) L.free = false; }, dist: () => cam.position.distanceTo(ctl.target), zones: v => { ZU.zk.value = v ? 1 : 0; }, filter: c => { zcat = c; paintZones(zl, c); }, setBuilt, setLight, launch, launching: () => L && !L.free, startWalk, stopWalk, walking: () => !!walk, project, height, meta, canLaunch: id => !!pads[id], pause: v => { run = !v; last = performance.now(); }, heading: () => Math.atan2(ctl.target.x - cam.position.x, -(ctl.target.z - cam.position.z)), start: () => { size(); requestAnimationFrame(frame); }, dbg: { cam, ctl, R, scene } };
   onProgress(1); return api;
 }

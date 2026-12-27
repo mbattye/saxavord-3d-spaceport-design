@@ -1,5 +1,5 @@
 // Small calculators mounted inside reports. All physics is closed-form and commented.
-import { state, at, schedule, A, Y0, Y1 } from './model.js';
+import { state, at, schedule, jobsAt, A, Y0, Y1 } from './model.js';
 import { CATS } from './facilities.js';
 const f0 = n => Math.round(n).toLocaleString('en-GB');
 const rad = Math.PI / 180;
@@ -28,7 +28,7 @@ function methalox(el) {
     const t = s * 40 + m * 500 + h * 5000, ch4 = t / (1 + A.of);
     const gwh = ch4 * A.kwhPerKgCH4 / 1000, mw = gwh / (8.76 * A.windCF);
     return stats([[f0(t) + ' t', 'propellant'], [f0(gwh) + ' GWh', 'electricity'], [f0(mw) + ' MW', 'of wind turbines'], [f0(ch4 * 2.743) + ' t', 'CO₂ used'], [f0(ch4 * 2.246) + ' t', 'fresh water, net']])
-      + `<p class="note">${mw <= 443 ? `That is ${f0(mw / 443 * 100)}% of the size of Viking wind farm (443 MW).` : `That is ${(mw / 443).toFixed(1)} times the size of Viking wind farm (443 MW).`} Assumes 52 kWh per kg of hydrogen, 28.4 kWh per kg of methane including capture and chilling, turbines at 45% average output, and 40 t for a small rocket.</p>`;
+      + `<p class="note">${mw <= 443 ? `That is ${f0(mw / 443 * 100)}% of the size of Viking wind farm (443 MW).` : `That is ${(mw / 443).toFixed(1)} times the size of Viking wind farm (443 MW).`} Assumes 52 kWh per kg of hydrogen, ${A.kwhPerKgCH4} kWh per kg of methane including capture and chilling, turbines at ${Math.round(A.windCF * 100)}% average output, and 40 t for a small rocket.</p>`;
   });
 }
 const BODIES = [ // mu km3/s2, radius km, interface km, Sutton-Graves k (W/m2, SI)
@@ -103,7 +103,7 @@ function growth(el) {
 }
 function staff(el) {
   const draw = () => {
-    const m = at(), by = {}; for (const f of m.live) by[f.cat] = (by[f.cat] || 0) + f.jobs * Math.min(1, .4 + .2 * (state.year - m.open[f.id]));
+    const m = at(), by = {}; for (const f of m.live) by[f.cat] = (by[f.cat] || 0) + jobsAt(f, state.year, m.open[f.id]);
     const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), max = rows[0][1];
     el.innerHTML = `<h4>Direct jobs in ${state.year} at ${state.share.toFixed(2)}% of public spending</h4><div class="bars">${rows.map(([c, v]) => `<div title="${CATS[c].name}: ${f0(v)} jobs"><span>${CATS[c].name}</span><i style="width:${(v / max * 100).toFixed(1)}%"></i><b>${f0(v)}</b></div>`).join('')}</div><p class="note">Total ${f0(m.jobs)} on the island and offshore, with about ${f0(m.chain)} more in suppliers across the UK. Job counts are concept estimates.</p>`;
   };

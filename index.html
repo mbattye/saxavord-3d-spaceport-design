@@ -10,27 +10,30 @@
 <link rel="preload" href="assets/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-view="model">
+<body data-view="plan">
 <div id="stage">
   <canvas id="c" aria-label="3D model of the spaceport"></canvas>
-  <div id="pins"></div>
-  <svg id="plan" aria-label="Site plan" hidden></svg>
-  <div id="load"><h1>SaxaVord 2050</h1><p>What Britain's northernmost spaceport could become for a penny in the pound.</p><div class="prog"><i id="bar"></i></div><p id="loadmsg" class="small">Loading Unst</p></div>
+  <div id="pins" hidden></div>
+  <svg id="plan" aria-label="Site plan"></svg>
+  <div id="tags"></div>
+  <div id="load"><h2>Opening the 3D model</h2><div class="prog"><i id="bar"></i></div><p id="loadmsg" class="small">Loading Unst</p></div>
 </div>
 <header>
-  <a href="#" id="brand"><strong>SaxaVord 2050</strong><span>A concept for the PennyForSpace project</span></a>
-  <nav aria-label="View"><button id="v-model" aria-pressed="true">3D model</button><button id="v-plan" aria-pressed="false">Site plan</button><button id="v-tour" class="go">Take the tour</button></nav>
+  <a href="#" id="brand"><h1>SaxaVord 2050</h1><span>A concept for the PennyForSpace project</span></a>
+  <nav aria-label="View"><button id="v-plan" aria-pressed="true">Site plan</button><button id="v-model" aria-pressed="false">3D model</button><button id="v-tour" class="go">Take the tour</button></nav>
 </header>
 <div id="tools" role="toolbar" aria-label="Map tools">
   <button id="t-in" title="Zoom in" class="planonly">+</button><button id="t-out" title="Zoom out" class="planonly">−</button>
   <button id="t-home" title="See the whole site">Whole site</button>
+  <button id="t-tint" class="modelonly" aria-pressed="true" title="Show or hide the area colours">Colours</button>
   <button id="t-light" class="modelonly" title="Change the light">Day</button>
   <button id="t-walk" class="modelonly finepointer" title="Walk around at ground level">Walk</button>
   <button id="t-print" class="planonly" title="Print or save as PDF">Print</button>
   <span id="compass" class="modelonly" title="North"><svg viewBox="-12 -12 24 24"><path d="M0 -10L5 7L0 4L-5 7Z"/></svg></span>
 </div>
-<div id="key" class="planonly"><div id="scalebar"></div><ul></ul></div>
-<div id="hud" hidden><b></b><span></span></div>
+<details id="key" open><summary>Colour key</summary><ul></ul><div id="scalebar" class="planonly"></div></details>
+<p id="hint">Choose an area to look closer</p>
+<div id="hud" hidden><b></b><span></span><div class="row"><button id="h-follow" hidden>Follow the rocket</button><button id="h-end">End launch</button></div></div>
 <div id="walkhint" hidden>Drag to look. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk, <kbd>Shift</kbd> to run. <button id="walkend">Stop walking</button></div>
 <section id="tour" hidden aria-live="polite"><div class="tp"><i></i></div><p class="small" id="tn"></p><h2></h2><p id="tb"></p><div class="row"><button id="tprev">Back</button><button id="tnext" class="go">Next</button><button id="tauto" aria-pressed="false">Auto-play</button><button id="tvoice" aria-pressed="false">Read aloud</button><button id="tend">End tour</button></div></section>
 <aside id="panel" aria-label="Information"><div id="ptabs"><button id="p-places" aria-pressed="true">Places</button><button id="p-reports" aria-pressed="false">Reports</button><button id="p-sources" aria-pressed="false">Sources</button><button id="p-hide" title="Hide panel" aria-label="Hide panel"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div id="pbody" tabindex="-1"></div></aside>

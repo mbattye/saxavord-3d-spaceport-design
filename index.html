@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SaxaVord 2050</title>
+<meta name="description" content="What SaxaVord Spaceport could become if the UK spent 1% of its budget on space. Explore a 3D model, a site plan, a guided tour and 16 reports.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="SaxaVord 2050"><meta property="og:description" content="What Britain's northernmost spaceport could become for a penny in the pound."><meta property="og:image" content="assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b0185a'/%3E%3Cpath d='M16 5c4 4 5 9 5 14l3 4v3l-5-2h-6l-5 2v-3l3-4c0-5 1-10 5-14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="model">
+<div id="stage">
+  <canvas id="c" aria-label="3D model of the spaceport"></canvas>
+  <div id="pins"></div>
+  <svg id="plan" aria-label="Site plan" hidden></svg>
+  <div id="load"><h1>SaxaVord 2050</h1><p>What Britain's northernmost spaceport could become for a penny in the pound.</p><div class="prog"><i id="bar"></i></div><p id="loadmsg" class="small">Loading Unst</p></div>
+</div>
+<header>
+  <a href="#" id="brand"><strong>SaxaVord 2050</strong><span>A concept for the PennyForSpace project</span></a>
+  <nav aria-label="View"><button id="v-model" aria-pressed="true">3D model</button><button id="v-plan" aria-pressed="false">Site plan</button><button id="v-tour" class="go">Take the tour</button></nav>
+</header>
+<div id="tools" role="toolbar" aria-label="Map tools">
+  <button id="t-in" title="Zoom in" class="planonly">+</button><button id="t-out" title="Zoom out" class="planonly">−</button>
+  <button id="t-home" title="See the whole site">Whole site</button>
+  <button id="t-light" class="modelonly" title="Change the light">Day</button>
+  <button id="t-walk" class="modelonly finepointer" title="Walk around at ground level">Walk</button>
+  <button id="t-print" class="planonly" title="Print or save as PDF">Print</button>
+  <span id="compass" class="modelonly" title="North"><svg viewBox="-12 -12 24 24"><path d="M0 -10L5 7L0 4L-5 7Z"/></svg></span>
+</div>
+<div id="key" class="planonly"><div id="scalebar"></div><ul></ul></div>
+<div id="hud" hidden><b></b><span></span></div>
+<div id="walkhint" hidden>Drag to look. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk, <kbd>Shift</kbd> to run. <button id="walkend">Stop walking</button></div>
+<section id="tour" hidden aria-live="polite"><div class="tp"><i></i></div><p class="small" id="tn"></p><h2></h2><p id="tb"></p><div class="row"><button id="tprev">Back</button><button id="tnext" class="go">Next</button><button id="tauto" aria-pressed="false">Auto-play</button><button id="tvoice" aria-pressed="false">Read aloud</button><button id="tend">End tour</button></div></section>
+<aside id="panel" aria-label="Information"><div id="ptabs"><button id="p-places" aria-pressed="true">Places</button><button id="p-reports" aria-pressed="false">Reports</button><button id="p-sources" aria-pressed="false">Sources</button><button id="p-hide" title="Hide panel" aria-label="Hide panel"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div id="pbody" tabindex="-1"></div></aside>
+<button id="p-show" hidden>Places and reports</button>
+<section id="dock" aria-label="Growth controls">
+  <div class="ctl"><label for="year"><span>Year</span><output id="yo">2050</output></label><div class="yr"><button id="play" title="Play growth from 2026" aria-label="Play growth from 2026"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z"/></svg></button><input id="year" type="range" min="2026" max="2050" step="1" value="2050"></div></div>
+  <div class="ctl"><label for="share"><span>Public spending on space</span><output id="so">1%</output></label><input id="share" type="range" min="0.14" max="1" step="0.01" value="1"><div class="ends"><span>0.14% today</span><span>1% the penny</span></div></div>
+  <div class="ctl opt"><label class="sw" for="reform"><input id="reform" type="checkbox" checked><i></i><span>Reformed rules</span></label><label for="match" class="mt"><span>Private money per public £1</span><select id="match"><option value="0.5">50p</option><option value="1" selected>£1</option><option value="2">£2</option><option value="4">£4</option></select></label></div>
+  <dl id="stats"></dl>
+</section>
+<noscript>This page needs JavaScript to draw the model.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

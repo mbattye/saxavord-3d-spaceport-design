@@ -17,7 +17,7 @@ export const REPORTS = [
 <li><b>An anchor tenant.</b> One medium, reusable rocket company is worth more than five small ones.</li>
 </ul>
 <h3>What the penny changes</h3>
-<p>Move the funding slider and the island changes. At today's 0.14% share, the money covers the pads, a ground station and a modest campus by 2050. At 1%, everything on the map is open by 2044.</p>
+<p>Move the funding slider and the island changes. At today's 0.14% share, the money covers the pads, a ground station and a modest campus by 2050. At 1%, everything on the map is open by 2045.</p>
 {{growth}}
 <h3>How to read the numbers</h3>
 <p>Numbers with a reference come from a published source. Numbers from the calculators are worked out from physics you can check. Costs, dates, job counts and layouts for the new facilities are our concept estimates: a starting point for argument, not a forecast.</p>` },
@@ -78,7 +78,7 @@ export const REPORTS = [
 </tbody></table>
 <p class="note">Limits are rounded bands for orientation. Real choices also depend on pressure, shear and total heat.</p>
 <h3>The business</h3>
-<p>Every company that makes things in orbit has to bring them home. Space Forge, in Cardiff, is developing Pridwen, a shield meant to survive without burning away.[[forge2]] A plasma tunnel and a suborbital range on the same island would let a team test a sample, fly it and inspect it within weeks.</p>` },
+<p>Every company that makes things in orbit has to bring them home. Space Forge, in Cardiff, is developing Pridwen, a reusable heat shield that folds out for the trip home.[[forge2]] A plasma tunnel and a suborbital range on the same island would let a team test a sample, fly it and inspect it within weeks.</p>` },
 
 { id: 'manufacture', g: 'Science and engineering', n: 'Making things in orbit', s: 'Semiconductors, medicines and fibre that need weightlessness.', b: `
 <p class="lead">In orbit, hot fluid does not rise and heavy particles do not sink. Crystals grow slowly and evenly. For a few very valuable materials, that is worth a rocket flight.</p>
@@ -109,7 +109,7 @@ export const REPORTS = [
 <li>Magnets pull out magnetite and chromite, practising how metals would be sorted.</li>
 </ol>
 <h3>Commercial path</h3>
-<p>Nobody will sell asteroid platinum in the 2030s. The realistic order is: sell the robots to mines on Earth, sell the water extraction kit to lunar programmes, then sell propellant in orbit. The campaign's founder has argued for regular missions to the Moon and nearby asteroids focused on using local resources.[[hague]]</p>
+<p>Nobody will sell asteroid platinum in the 2030s. The realistic order is: sell the robots to mines on Earth, sell the water extraction kit to lunar programmes, then sell propellant in orbit. The campaign's petition asked for most of the new money to go on developing space resources.[[petition]]</p>
 <h3>Limits</h3>
 <p>The work stays inside old quarry ground. Crussa Field, the Heogs and the Keen of Hamar are protected for plants found almost nowhere else, and they are as valuable to science as anything the robots will do.</p>` },
 
@@ -134,8 +134,8 @@ export const REPORTS = [
 { id: 'anchor', g: 'Industry and money', n: 'Landing an anchor launch company', s: 'Who to approach, in what order, and what to offer.', b: `
 <p class="lead">Our recommendation: go after Rocket Lab first, Stoke Space second. Treat SpaceX and Blue Origin as customers for range services, not as builders.</p>
 <table class="stack"><thead><tr><th>Company</th><th>Where it is now</th><th>Fit with Unst</th></tr></thead><tbody>
-<tr><td><b>Rocket Lab</b> Neutron</td><td>First flight moved to 2027 after a tank defect.[[neutron]] Bought Munich's Mynaric in April 2026.[[mynaric]]</td><td>Strongest. It has a German arm set up to offer Electron and Neutron launches to Europe,[[rlde]] and we found no announced European pad.</td></tr>
-<tr><td><b>Stoke Space</b> Nova</td><td>First launch from Cape Canaveral targeted for early 2027.[[stokewiki]] Recently raised $1bn.[[stokemoney]]</td><td>Good. Full reuse suits a remote site with few staff. Too busy to look abroad before about 2029.</td></tr>
+<tr><td><b>Rocket Lab</b> Neutron</td><td>First flight moved to 2027 after problems making its carbon-composite tanks.[[neutron]] Bought Munich's Mynaric in April 2026.[[mynaric]]</td><td>Strongest. It has a German arm set up to offer Electron and Neutron launches to Europe,[[rlde]] and we found no announced European pad.</td></tr>
+<tr><td><b>Stoke Space</b> Nova</td><td>First launch from Cape Canaveral planned for 2027.[[stokewiki]] Recently raised $1bn.[[stokemoney]]</td><td>Good. Full reuse suits a remote site with few staff. Too busy to look abroad before about 2029.</td></tr>
 <tr><td><b>RFA, HyImpulse, Skyrora</b></td><td>RFA has Pad Fredo.[[wiki]] HyImpulse signed in 2023[[hyimpulse]] and has since agreed to fly its SR75 suborbital rocket from here.[[sxhy]] Skyrora holds a suborbital licence.[[skyrora]]</td><td>Already here. They prove the range works, and one may grow into the anchor.</td></tr>
 <tr><td><b>Blue Origin</b> New Glenn</td><td>Flies from Cape Canaveral.</td><td>Too large for any pad before Far Deck. Worth talking to about lunar systems and engines.</td></tr>
 <tr><td><b>SpaceX</b> Starship</td><td>Committed $100bn to Louisiana in August 2026, with a first launch planned for 2029.[[louisiana2]]</td><td>Unlikely to build a third Starbase soon. A possible Far Deck user in the 2040s.</td></tr>
@@ -177,11 +177,11 @@ export const REPORTS = [
 <ul>
 <li><b>Sea.</b> Stages, modules and steel come direct to Swinna Ness from Glasgow, Teesside, Bremen or Nigg. Barges run between the harbour, the propellant island and the offshore pads.</li>
 <li><b>Air.</b> Satellites, crews and urgent spares fly to Unst Airport from Glasgow, Edinburgh and Munich.</li>
-<li><b>Road.</b> Food, staff and general goods use the tunnels once they open. The council's indicative date is 2034.[[tunnels]]</li>
+<li><b>Road.</b> Food, staff and general goods use the tunnels once they open. The council's consultants assume a tunnel to Yell by 2034 and one to Unst by 2036.[[tuntime]]</li>
 <li><b>Wire and pipe.</b> Power comes ashore from the wind farm. Propellant never travels by public road.</li>
 </ul>
 <h3>Until the tunnels open</h3>
-<p>Launch days are already a strain: the council has asked visitors to book Unst ferries in advance.[[shet]] The stopgap is a dedicated freight vessel, night sailings and launch-day visitor caps, so that islanders can always reach a hospital appointment.</p>
+<p>Launch days are already a strain: before the planned first launch, the council reminded people to book Unst ferries in advance.[[shet]] The stopgap is a dedicated freight vessel, night sailings and launch-day visitor caps, so that islanders can always reach a hospital appointment.</p>
 <h3>Who does the work</h3>
 {{staff}}
 <ul>
@@ -197,13 +197,13 @@ export const REPORTS = [
 
 { id: 'lessons', g: 'Industry and money', n: 'Lessons from Texas, Florida and Louisiana', s: 'What to copy and what to avoid.', b: `
 <h3>Starbase, Texas: speed, and its price</h3>
-<p>County officials credit SpaceX with more than $13bn put into the local economy between 2024 and 2026, and more than 24,000 jobs supported.[[star26]] About 70% of its 4,000 or more workers were hired locally.[[starjobs]] The figures come from the company and the county, and critics question the tax breaks.[[startax]]</p>
+<p>County officials credit SpaceX with more than $13bn for the local economy between 2024 and 2026, and more than 24,000 jobs supported.[[startax]] About 70% of its more than 4,000 workers are from the area.[[starjobs]] The figures come from the company and the county, and critics question the tax breaks.[[startax]]</p>
 <p><b>Copy:</b> build the factory next to the pad, test often, hire locally. <b>Avoid:</b> letting one company become the council. Starbase is now its own city, and beach closures remain a sore point with neighbours.</p>
 <h3>Cape Canaveral, Florida: shared ground</h3>
-<p>Florida's Space Coast launched a record 109 orbital rockets in 2025, up from 93 the year before.[[florida2]] Old pads are leased to new companies, and a state agency helps to pay for the work.</p>
+<p>Florida's Space Coast launched a record 109 orbital rockets in 2025.[[florida2]] The previous record was 93.[[florida]] Old pads are leased to new companies, and a state agency helps to pay for the work.</p>
 <p><b>Copy:</b> a public body owns the range and leases pads to rivals. <b>Avoid:</b> assuming it is quick. This took 75 years and a Moon programme.</p>
 <h3>Starbase, Louisiana: scale</h3>
-<p>Announced in August 2026: $100bn, about 125,000 acres, five launch complexes with two pads each, and its own methane and power plants. First launch is planned for 2029.[[louisiana2]] Residents fear losing access to fishing and hunting grounds.[[louisiana3]]</p>
+<p>Announced in August 2026: $100bn, about 125,000 acres,[[louisiana3]] five launch complexes with two pads each, and its own methane and power plants. First launch is planned for 2029.[[louisiana2]] The state's own agency expects operations to start in 2030.[[louisiana4]] Residents worry about losing access to land and the Gulf, and about hunting and fishing.[[louisiana3]]</p>
 <p><b>Copy:</b> plan fuel, power, housing and port as one project. <b>Avoid:</b> laws that take away local people's right to complain.</p>
 <h3>What Unst cannot copy</h3>
 <p>Land. All of Unst is about 30,000 acres, a quarter of the Louisiana site. That is why this plan goes offshore, and why its ceiling is over a hundred launches a year, not thousands.</p>` },
@@ -250,7 +250,7 @@ export const REPORTS = [
 <p>We suggest an island vote before Phase 3, when the new town and industrial sites begin. If the answer is no, the plan stops at Phase 2: a busy, modest spaceport with a few hundred jobs. That would still be a success.</p>` },
 
 { id: 'defence', g: 'Public interest', n: 'Defence and resilience', s: 'Why sovereign launch matters to people who dislike rockets.', b: `
-<p class="lead">Britain's forces depend heavily on other countries' satellites, a point the Penny for Space campaign puts at the centre of its case.[[penny]]</p>
+<p class="lead">Britain's forces depend heavily on other countries' satellites, one of the Penny for Space campaign's main arguments.[[penny]]</p>
 <h3>What Unst can offer</h3>
 <ul>
 <li><b>Replacement in days.</b> A satellite in storage and a rocket on standby make it less tempting to attack the ones in orbit.</li>

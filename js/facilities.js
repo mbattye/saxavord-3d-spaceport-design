@@ -59,13 +59,13 @@ const TEXT = {
     t: `<p>SaxaVord already runs two antennas at Baltasound that handle more than 1,300 satellite contacts a month.[[sxground]] This is the next step up.</p><p>A polar satellite crosses high latitudes on nearly every orbit, so a station at 60.8°N gets many more contacts a day than one in southern England. Downlink is sold by the minute. It earns money before the launch business does, whatever the weather.</p>`, r: ['orbits', 'defence'] },
   skaw: {
     s: 'The 1941 Chain Home station that shares this headland.',
-    t: `<p>Skaw is a scheduled monument, one of about 17 Chain Home stations built in Scotland, and operational by 1941.[[skaw]] In 2021 Historic Environment Scotland refused consent for the spaceport because it would destroy much of the station.[[wiki]] The spaceport was later able to go ahead.</p><p>The centre treats that history as an asset. In 1941 this headland was the leading edge of British technology. It is again.</p>`, r: ['community', 'tourism'] },
+    t: `<p>Skaw is a scheduled monument, one of about 17 Chain Home stations built in Scotland, and operational in 1941.[[skaw]] In 2021 Historic Environment Scotland refused consent for the spaceport, saying the damage would leave the station no longer of national importance.[[hes21]] It withdrew its objection in January 2022, after the plans were revised.[[hes22]]</p><p>The centre treats that history as an asset. In 1941 this headland was the leading edge of British technology. It is again.</p>`, r: ['community', 'tourism'] },
   campus: {
     s: 'Apprenticeships, degree placements and school residencies.',
     t: `<p>The campus is the pipeline for everything else on this map. It trains cryogenic technicians, composite laminators, range officers and welders, in partnership with UHI and the Scottish universities. Island pupils get first call on places.</p>`, r: ['community', 'supply'] },
   museum: {
     s: 'Visitor centre and viewing terraces over the north coast.',
-    t: `<p>Terraces face north-east towards the launch corridor, behind a turf roof. On non-launch days it runs as a science centre. Cameron County put Starbase tourism at more than $99m for 2025.[[starcounty]]</p>`, r: ['tourism'] },
+    t: `<p>Terraces face north-east towards the launch corridor, behind a turf roof. On non-launch days it runs as a science centre. A study for the City of Brownsville put tourism from Starbase launches at $99m in 2025.[[starcounty]]</p>`, r: ['tourism'] },
   homes1: {
     s: '300 homes, built before the workforce arrives.',
     t: `<p>Housing comes first in the build order on purpose. Without it, a boom prices islanders out. A third of the homes are reserved for people already living in the North Isles, at local rents.</p>`, r: ['community', 'supply'] },
@@ -116,7 +116,7 @@ const TEXT = {
     t: `<p>At this stage Unst would hold several times its present population. That is a choice for islanders to make, so this phase should not start without their agreement.</p>`, r: ['community'] },
   tunnel: {
     s: 'With the Yell Sound tunnel, a road all the way to Lerwick.',
-    t: `<p>In June 2026 Shetland Islands Council backed fixed links to Yell and Unst, with an indicative opening of 2034.[[tunnels]] Estimates are £303m for the Unst link[[tunnelcost]] and £401m for Yell Sound.[[tunnelcost2]] The islands want the tunnels whether or not a rocket ever flies.</p>`, r: ['supply', 'community'] },
+    t: `<p>In June 2026 Shetland Islands Council backed fixed links to Yell and Unst.[[tunnels]] In September its consultants assumed Yell could open in 2034 and Unst in 2036.[[tuntime]] They put Yell at £525m and the pair at more than £1bn.[[tunnelcost]] Nobody has yet agreed to pay for building them. The islands want the tunnels whether or not a rocket ever flies.</p>`, r: ['supply', 'community'] },
   wind1: {
     s: '33 turbines that make fuel, so they never wait for the grid.',
     t: `<p>Shetland's Viking wind farm had 1.1 million MWh go unused in 2025, and was paid nearly £10m in constraint payments.[[viking]] A propellant plant is a customer that can take power at any hour and store it as liquid methane and oxygen.</p>`, r: ['fuel'] },

@@ -7,12 +7,8 @@ import { ASSUME, A, Y1, at, schedule, withChange } from './model.js';
 export const REPO = 'https://github.com/mbattye/saxavord-3d-spaceport-design';
 const isNum = v => v !== '' && Number.isFinite(Number(String(v).replace(/[£,\s]/g, '')));
 
-// How far each reference has been checked. Move a site into CHECKED only once its facts have been compared with the original page.
-const CHECKED = ['saxavord.com', 'www.gov.uk', 'www.caa.co.uk', 'www.shetnews.co.uk'], DATA = ['osm', 'dem'], PAYWALL = ['planetocracy.org'];
-export function sourceStatus(key) {
-  const host = new URL(SOURCES[key][1]).hostname;
-  return DATA.includes(key) ? 'data' : CHECKED.includes(host) ? 'checked' : PAYWALL.includes(host) ? 'paywall' : 'extract';
-}
+// How far each reference has been checked: the third entry in js/sources.js.
+export const sourceStatus = key => SOURCES[key][2] || 'extract';
 export const STATUS = { checked: 'Checked against the original', data: 'Data used directly', paywall: 'Behind a paywall', extract: 'Seen only as a search extract', nearby: 'Source is on a later sentence', ours: 'No source: our own figure' };
 
 // Splits text into sentences and keeps those that cite a source or contain a figure.

@@ -1,6 +1,6 @@
 key,value,unit,meaning,basis,review,comment
-tme,1200,£bn a year,Total public spending. 1% of this is £12bn.,"The campaign's figure. The Office for Budget Responsibility total for 2026-27 is 1,449, which would make 1% about £14.5bn.",to review,
-base,0.14,% of public spending,Share spent on space today,Penny for Space campaign,to review,
+tme,1200,£bn a year,Total public spending. 1% of this is £12bn.,"The campaign's figure, not confirmed: the post is behind a paywall. The Office for Budget Responsibility total for 2026-27 is 1,449, which would make 1% about £14.5bn.",to review,
+base,0.14,% of public spending,Share spent on space today,"Penny for Space campaign, not confirmed. The £7.8bn strategy would give about 0.13% if spread over four years.",to review,
 baseGrant,7.5,£m a year,Public money reaching Unst today,"The £30m government award (subject to due diligence), which we spread over four years",to review,
 uplift,5,%,Part of any new space money that is spent on Unst,Our assumption. The results depend on it more than on almost anything else.,to review,
 rampFrom,2027,year,Space spending starts to rise,Our assumption,to review,
